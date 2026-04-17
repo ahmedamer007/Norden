@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Norden | Digital Architecture for the Modern Web</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#292c33",
+                    "error-container": "#9f0519",
+                    "secondary-fixed": "#2ff801",
+                    "background": "#0c0e12",
+                    "tertiary-fixed-dim": "#b190ff",
+                    "on-surface-variant": "#aaabb0",
+                    "tertiary-fixed": "#bda1ff",
+                    "on-secondary-fixed-variant": "#0d6200",
+                    "surface-variant": "#23262c",
+                    "on-secondary": "#0b5800",
+                    "error-dim": "#d7383b",
+                    "on-tertiary": "#290067",
+                    "on-primary-fixed": "#004145",
+                    "on-error": "#490006",
+                    "secondary-fixed-dim": "#2be800",
+                    "primary-container": "#00f1fe",
+                    "primary-fixed-dim": "#00e2ee",
+                    "error": "#ff716c",
+                    "tertiary-dim": "#874cff",
+                    "surface-container-highest": "#23262c",
+                    "primary": "#99f7ff",
+                    "tertiary": "#ac89ff",
+                    "surface": "#0c0e12",
+                    "on-primary": "#005f64",
+                    "on-primary-container": "#00555a",
+                    "outline": "#74757a",
+                    "inverse-primary": "#006a70",
+                    "on-error-container": "#ffa8a3",
+                    "outline-variant": "#46484d",
+                    "on-tertiary-fixed-variant": "#4700a7",
+                    "on-secondary-container": "#e7ffd9",
+                    "inverse-surface": "#f9f9ff",
+                    "surface-container-high": "#1d2025",
+                    "surface-container": "#171a1f",
+                    "secondary": "#2ff801",
+                    "on-tertiary-container": "#f8f1ff",
+                    "secondary-container": "#106e00",
+                    "inverse-on-surface": "#53555a",
+                    "surface-tint": "#99f7ff",
+                    "surface-dim": "#0c0e12",
+                    "on-secondary-fixed": "#064200",
+                    "on-background": "#f6f6fc",
+                    "on-tertiary-fixed": "#1f0052",
+                    "tertiary-container": "#7000ff",
+                    "secondary-dim": "#2be800",
+                    "surface-container-lowest": "#000000",
+                    "primary-fixed": "#00f1fe",
+                    "primary-dim": "#00e2ee",
+                    "on-surface": "#f6f6fc",
+                    "on-primary-fixed-variant": "#006065",
+                    "surface-container-low": "#111318"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Space Grotesk"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; background-color: #0c0e12; color: #f6f6fc; overflow-x: hidden; }
+        h1, h2, h3, h4, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        
+        .glass { 
+            background: rgba(35, 38, 44, 0.4); 
+            backdrop-filter: blur(32px); 
+            border: 1px solid rgba(153, 247, 255, 0.1);
+        }
+        
+        .neon-glow-primary:hover { 
+            box-shadow: 0 0 30px rgba(153, 247, 255, 0.4); 
+            transform: scale(1.02);
+        }
+
+        .text-gradient-primary { 
+            background: linear-gradient(45deg, #99f7ff, #00f1fe); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+
+        /* Motion System */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3D Tilt Effect Simulation */
+        .tilt-card {
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease;
+            transform-style: preserve-3d;
+        }
+        .tilt-card:hover {
+            transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) translateY(-8px);
+            border-color: rgba(153, 247, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(153, 247, 255, 0.1);
+        }
+
+        /* Magnetic Button Glow */
+        .magnetic-btn {
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .magnetic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(153, 247, 255, 0.3);
+        }
+
+        /* Background Floating Elements */
+        .float-bg {
+            animation: float 20s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(100px, 50px) rotate(15deg); }
+        }
+
+        .rotate-bg {
+            animation: rotate 60s infinite linear;
+            pointer-events: none;
+        }
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Smooth scroll behavior */
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary">
+<!-- Global Decorative Elements -->
+<div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 blur-[120px] rounded-full float-bg"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary/5 blur-[150px] rounded-full float-bg" style="animation-delay: -5s;"></div>
+<div class="absolute top-1/2 left-1/2 w-[80vw] h-[80vw] border border-primary/5 rounded-full rotate-bg opacity-20"></div>
+</div>
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 transition-all duration-500 hover:bg-surface/40 backdrop-blur-xl border-b border-white/5">
+<nav class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-3 group cursor-pointer">
+<img alt="Norden Logo" class="h-8 w-auto transition-transform duration-500 group-hover:rotate-[360deg]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhZwxVT1lK9mI5W_UD130Z3g3jPYe3LGrFM50fyGCRZtHm55H7ANsZFHT9o0dFYo3x5tKHDmYR5HMnyhEdy_HZu2nYXhu21bQ01ek2cS3807z6oLU3dx-pNAUYF3__7wgjpZlSsGJKh60V24TYkc7K7SCX3ya6F77dttXG5tq40uZODtUN3Z9vYg7dD3XKZNEHvmz8SBhHHE8jMYVKhcVHWY8GnCk7TUlY5OJtB-KMjio78MLdkAndjoGgt-byeG9xdiuG7UHWRT0"/>
+<span class="text-2xl font-bold tracking-tighter text-cyan-400 dark:text-cyan-300 font-['Space_Grotesk']">Norden</span>
+</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-['Space_Grotesk'] tracking-tight text-slate-400 hover:text-white transition-colors relative group" href="#">
+                Services
+                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-slate-400 hover:text-white transition-colors relative group" href="#">
+                Portfolio
+                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+</a>
+<a class="font-['Space_Grotesk'] tracking-tight text-slate-400 hover:text-white transition-colors relative group" href="#">
+                Pricing
+                <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full"></span>
+</a>
+</div>
+<button class="magnetic-btn bg-primary text-on-primary font-headline font-bold px-6 py-2 rounded-full duration-300 shadow-lg shadow-primary/20">
+            Get Your Website
+        </button>
+</nav>
+</header>
+<main class="relative z-10">
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 overflow-hidden px-8">
+<div class="max-w-screen-2xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 z-10 reveal active">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface-container-high border border-primary/20 mb-8 backdrop-blur-md">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="text-[10px] font-label uppercase tracking-[0.2em] text-on-surface-variant font-bold">6-Dev Elite Strike Team</span>
+</div>
+<h1 class="text-6xl md:text-8xl font-bold tracking-tight mb-8 leading-[0.9] font-headline">
+                    Digital <span class="text-gradient-primary">Architecture</span> for the Modern Web
+                </h1>
+<p class="text-lg md:text-xl text-on-surface-variant max-w-xl mb-12 leading-relaxed opacity-80">
+                    We build high-performance web systems with cinematic aesthetics. Our agile team of 6 specialist developers delivers enterprise-grade solutions at startup speed.
+                </p>
+<div class="flex flex-wrap gap-6">
+<button class="magnetic-btn px-10 py-5 bg-primary text-on-primary font-headline font-bold rounded-full transition-all">
+                        Start Your Project
+                    </button>
+<button class="px-10 py-5 border border-outline-variant/40 text-primary font-headline font-bold rounded-full hover:bg-surface-container-high/50 backdrop-blur-sm transition-all">
+                        View Our Work
+                    </button>
+</div>
+</div>
+<div class="lg:col-span-5 relative h-full min-h-[500px] flex items-center justify-center reveal active" style="transition-delay: 200ms;">
+<div class="relative w-full h-full">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/30 blur-[140px] rounded-full"></div>
+<div class="relative z-10 w-full h-full flex items-center justify-center">
+<div class="w-full h-full max-w-md aspect-square rounded-[3rem] border border-primary/30 overflow-hidden relative group transform rotate-3 hover:rotate-0 transition-all duration-1000 shadow-2xl shadow-primary/10">
+<img class="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 group-hover:scale-110 transition-all duration-1000" data-alt="futuristic 3D floating chrome abstract geometric shapes with cyan glowing lines on a dark obsidian background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV4wtrh50Zq5iLtUcO83wuHqmKagcu3ZjkENuejYpv20v0mjbZkJ2-K1768g2jtcpqs89GeAsf7mXjvPTnTfooBKnYPM06gdjhMTZ6GdtSMcP3h8u4Vtl3SyFduEN0umDhfORTaTITSeXgI4FvlQQuTVdW4Fwwn3kEsVfodqPbldYWFWw7fyQc2j2mJlFC3UOAsA2-MNfKxP9_oLdAhEn_88LLCEBvJNDNXKkFLUuTnffRkuUt3NmYCL604bcuLXpBvOelaKemlcA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Section -->
+<section class="py-32 px-8 bg-surface-container-lowest relative overflow-hidden">
+<div class="absolute inset-0 bg-grid-white/[0.02] bg-[length:50px_50px]"></div>
+<div class="max-w-screen-2xl mx-auto relative z-10">
+<div class="mb-20 reveal">
+<h2 class="text-4xl md:text-6xl font-bold font-headline mb-4">Core Competencies</h2>
+<div class="h-1 w-24 bg-gradient-to-r from-secondary to-transparent rounded-full"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="tilt-card glass p-10 rounded-3xl reveal" style="transition-delay: 100ms;">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">language</span>
+<h3 class="text-2xl font-bold font-headline mb-4">Web Design</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Spatial UI design that prioritizes immersion and conversion through hyper-focused visual hierarchies.</p>
+</div>
+<!-- Card 2 -->
+<div class="tilt-card glass p-10 rounded-3xl reveal" style="transition-delay: 200ms;">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">terminal</span>
+<h3 class="text-2xl font-bold font-headline mb-4">Web Development</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Hardened, scalable codebases built with Next.js and Tailwind CSS for lightning-fast deployment cycles.</p>
+</div>
+<!-- Card 3 -->
+<div class="tilt-card glass p-10 rounded-3xl reveal" style="transition-delay: 300ms;">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 block" style="font-variation-settings: 'FILL' 1;">brush</span>
+<h3 class="text-2xl font-bold font-headline mb-4">UI/UX</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Frictionless user journeys designed for the modern web consumer, backed by behavioral data.</p>
+</div>
+<!-- Card 4 -->
+<div class="tilt-card glass p-10 rounded-3xl border-secondary/10 reveal" style="transition-delay: 400ms;">
+<span class="material-symbols-outlined text-4xl text-secondary mb-6 block" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<h3 class="text-2xl font-bold font-headline mb-4">SEO</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">Advanced search visibility strategies that go beyond keywords into structural authority and speed.</p>
+</div>
+<!-- Card 5 -->
+<div class="tilt-card glass p-10 rounded-3xl border-secondary/10 reveal" style="transition-delay: 500ms;">
+<span class="material-symbols-outlined text-4xl text-secondary mb-6 block" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+<h3 class="text-2xl font-bold font-headline mb-4">E-commerce</h3>
+<p class="text-on-surface-variant leading-relaxed text-sm">High-conversion storefronts designed to scale your revenue without sacrificing performance.</p>
+</div>
+<!-- Card 6 -->
+<div class="tilt-card glass p-10 rounded-3xl flex items-center justify-center text-center reveal border-dashed border-primary/20" style="transition-delay: 600ms;">
+<div>
+<p class="font-headline text-lg font-bold mb-4">Need something custom?</p>
+<button class="text-primary font-bold hover:text-white transition-colors flex items-center gap-2 mx-auto group">
+                            Let's talk specs <span class="group-hover:translate-x-1 transition-transform">→</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features: Why Norden -->
+<section class="py-32 px-8 overflow-hidden relative">
+<div class="max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="order-2 lg:order-1 reveal">
+<h2 class="text-4xl md:text-6xl font-bold font-headline mb-10 leading-tight">Engineered for <span class="text-secondary">Absolute Speed</span></h2>
+<div class="space-y-10">
+<div class="flex gap-6 group">
+<div class="h-14 w-14 rounded-2xl bg-surface-container-high border border-outline-variant/20 flex items-center justify-center flex-shrink-0 group-hover:border-secondary/50 transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl">speed</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-headline mb-2">99+ PageSpeed Scores</h4>
+<p class="text-on-surface-variant opacity-70">We don't just optimize images; we architect entire systems for sub-second loading times across all devices.</p>
+</div>
+</div>
+<div class="flex gap-6 group">
+<div class="h-14 w-14 rounded-2xl bg-surface-container-high border border-outline-variant/20 flex items-center justify-center flex-shrink-0 group-hover:border-secondary/50 transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl">security</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-headline mb-2">Military-Grade Security</h4>
+<p class="text-on-surface-variant opacity-70">Every line of code is written with a security-first mindset, ensuring your digital assets remain untouchable.</p>
+</div>
+</div>
+<div class="flex gap-6 group">
+<div class="h-14 w-14 rounded-2xl bg-surface-container-high border border-outline-variant/20 flex items-center justify-center flex-shrink-0 group-hover:border-secondary/50 transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl">update</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-headline mb-2">DevOps Automations</h4>
+<p class="text-on-surface-variant opacity-70">Continuous integration and deployment pipelines ensure your site evolves without downtime or friction.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2 relative reveal" style="transition-delay: 300ms;">
+<div class="absolute -inset-10 bg-secondary/10 blur-[100px] rounded-full animate-pulse"></div>
+<div class="relative rounded-[2.5rem] overflow-hidden border border-white/10 shadow-3xl">
+<img class="w-full h-full object-cover min-h-[500px] brightness-90 hover:scale-105 transition-transform duration-[2s]" data-alt="high-tech abstract visualization of light data streams flowing through a digital matrix in neon green and deep black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL2-E1GzSWAMsGFnVNPS7-R93pz-BCF_m15H5cfEalsjeAkzFkDxqbb8CYYbqYP5EfWQlvO_6v72oa5dR0fNW-L5WqXWNefcjiiOcsCL8Ighj06oXVMULVVewdIwPIHYu1n33nhHJjANOE3k9sUjsEmz906nSqVBPNXgiBAAg4LU_vk7rcE8Sp74xRxlGEj6Q7QJm0dCV1n_cFy--G9RBwI5IhxyCSxSoZs19W1K8poy1VjShXfz7RkUXH69qbVu6C1un777kUhYI"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Section -->
+<section class="py-32 px-8 bg-surface-container-low relative">
+<div class="max-w-screen-2xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 reveal">
+<div>
+<h2 class="text-4xl md:text-6xl font-bold font-headline mb-4">Selected Works</h2>
+<p class="text-on-surface-variant max-w-md opacity-70">A glimpse into our architectural gallery of high-end digital solutions.</p>
+</div>
+<a class="text-primary font-headline font-bold border-b-2 border-primary/30 pb-1 hover:border-primary transition-all duration-300 group" href="#">
+                    View Full Portfolio <span class="inline-block group-hover:translate-x-1 transition-transform">→</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Project 1 -->
+<div class="group relative reveal" style="transition-delay: 100ms;">
+<div class="aspect-[16/10] overflow-hidden rounded-[2rem] mb-6 relative border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" data-alt="sleek modern dark dashboard UI with neon accents displayed on a high-end monitor in a professional setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBGaGZaH3mnT__XL970uepRjzbmKGfHcN2FORoXAK_iD2owzDqk-539ZuFNGonvLhRgT-9-DUsOQSiVePqZGsnBxS7wDHoTOlAb5kYe94tAoHrxnBg39DMSBq05Y7KyzBosvD2_8TYP8mUP8mk35_NuJlArVLZHUiIwn-s0zKvxlsAZUXHbowsaDPB14-N9CE-jkdVW-_DApy1hO4ZhF6Qfn3fg-SpCeU_FvtD-dJ9A49f3zSGrrFkkk9BUBDslAt_RGdXsXoU5DU"/>
+<div class="absolute inset-0 bg-background/60 group-hover:bg-background/20 transition-all duration-700"></div>
+<div class="absolute inset-0 border-[3px] border-transparent group-hover:border-primary/30 rounded-[2rem] transition-all duration-700"></div>
+</div>
+<h3 class="text-2xl font-bold font-headline group-hover:text-primary transition-colors">Flux Crypto Engine</h3>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-[0.2em] mt-3 font-bold opacity-60">Fintech • Next.js • Web3</p>
+</div>
+<!-- Project 2 -->
+<div class="group relative reveal" style="transition-delay: 200ms;">
+<div class="aspect-[16/10] overflow-hidden rounded-[2rem] mb-6 relative border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" data-alt="minimalist architectural photography website with large high-resolution images and cinematic typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOCAsC9oCIC7uRdUKILXR8HYjff5ZQDrWSnRCNpHdliTRtIYoq673YpoQjo1hGibFIQyRHN74VMnjnxxXiER_TKQpKOXCZYukc5hvTE-QvcmKqjm8XK7wRP1bjoN1UZQDa24Wm4eVnGdCV2Xbc3LrJe5b7dYa-YTcUCyzIWcZZgWts9ynSHl-w4DimqWRCEFKY3zpipDyzM5h9e2mJpzQimlMe8vWHAYE33PAx02DtuG2fhJ1LKh1Z41p7LJrp6pSZ1tZ0fYCzB_4"/>
+<div class="absolute inset-0 bg-background/60 group-hover:bg-background/20 transition-all duration-700"></div>
+<div class="absolute inset-0 border-[3px] border-transparent group-hover:border-primary/30 rounded-[2rem] transition-all duration-700"></div>
+</div>
+<h3 class="text-2xl font-bold font-headline group-hover:text-primary transition-colors">Aether Studio</h3>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-[0.2em] mt-3 font-bold opacity-60">Portfolio • Framer Motion • Creative</p>
+</div>
+<!-- Project 3 -->
+<div class="group relative reveal" style="transition-delay: 300ms;">
+<div class="aspect-[16/10] overflow-hidden rounded-[2rem] mb-6 relative border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" data-alt="advanced e-commerce store with glassmorphic product cards and smooth dark interface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABsyeJ8cAOIZ0t4ORBM_aoN8_qGDotC4MZM-PW5MO9yQc6HnCFbNDaWg1gn97z-TH2Iaz248kcZyE7V9B50XeOU_fBL-9Il7RCQT2JRa8NmsFoHRJRxKx6Imus2a7OMaj2wCTfs_u1ku_wJ9BHHm1UvIkV40qzT6FtJZI2q9AkJ6qmyRcVpX65EE1u7s7XjhlG3IySTOiCPgPZuLL4n1JAlujBHxd-ji3wHekX5KmAktJZpFu2k9toJMcNqIYnWKwymJsDUbs_BUw"/>
+<div class="absolute inset-0 bg-background/60 group-hover:bg-background/20 transition-all duration-700"></div>
+<div class="absolute inset-0 border-[3px] border-transparent group-hover:border-primary/30 rounded-[2rem] transition-all duration-700"></div>
+</div>
+<h3 class="text-2xl font-bold font-headline group-hover:text-primary transition-colors">Vanguard Commerce</h3>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-[0.2em] mt-3 font-bold opacity-60">Retail • Shopify Headless • SEO</p>
+</div>
+<!-- Project 4 -->
+<div class="group relative reveal" style="transition-delay: 400ms;">
+<div class="aspect-[16/10] overflow-hidden rounded-[2rem] mb-6 relative border border-white/5">
+<img class="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-110" data-alt="futuristic medical tech landing page with 3D DNA visualizations and technical data displays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhB7lW1AYOIhBmZFpBEvoCEG2mSvjtF7ftjXOozc3_Ra6BmZrPZm7gTQRoYSECH0l_VLiV1quvKSPXGUqdIBO0OII49qIrv4qwOfSObwbcAIK4uNrJ6I0TmKMuskoeCqkHAhuqtVtRRaaW6xqdDCHexTvdt6Q02QIS4O4d9TWQZ88Q_SVK3sTg7ZYi3azDvmae46ajIfxWXMm0QQCSuHD9sos7TzPITuV7p1Gi3oKil6RqUnSlb5lPsdVgCZn7e2eLtvKBtcsdfl8"/>
+<div class="absolute inset-0 bg-background/60 group-hover:bg-background/20 transition-all duration-700"></div>
+<div class="absolute inset-0 border-[3px] border-transparent group-hover:border-primary/30 rounded-[2rem] transition-all duration-700"></div>
+</div>
+<h3 class="text-2xl font-bold font-headline group-hover:text-primary transition-colors">Helix BioLabs</h3>
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-[0.2em] mt-3 font-bold opacity-60">Healthcare • React • Animation</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-32 px-8 relative">
+<div class="max-w-screen-2xl mx-auto">
+<div class="text-center mb-20 reveal">
+<h2 class="text-4xl md:text-6xl font-bold font-headline mb-4">Investment Tiers</h2>
+<p class="text-on-surface-variant opacity-70">Scalable pricing models built for every stage of growth.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Starter -->
+<div class="tilt-card bg-surface-container-high/40 p-10 rounded-[2.5rem] border border-white/5 backdrop-blur-md flex flex-col reveal" style="transition-delay: 100ms;">
+<h3 class="text-2xl font-bold font-headline mb-2">Starter</h3>
+<p class="text-on-surface-variant mb-8 opacity-60">For emerging startups.</p>
+<div class="text-4xl font-bold font-headline mb-10">$2,499 <span class="text-base font-normal text-on-surface-variant opacity-50">/project</span></div>
+<ul class="space-y-5 mb-12 flex-grow">
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> 5-Page Responsive Site</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> SEO Foundation</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Contact Form Integration</li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant/40"><span class="material-symbols-outlined text-xl">cancel</span> Advanced Animations</li>
+</ul>
+<button class="w-full py-4 border border-outline-variant/30 hover:border-primary/50 hover:bg-primary/5 transition-all duration-500 rounded-full font-headline font-bold">Select Starter</button>
+</div>
+<!-- Growth (Highlighted) -->
+<div class="relative group reveal" style="transition-delay: 200ms;">
+<div class="absolute -inset-[2px] bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] animate-[gradient_3s_linear_infinite] rounded-[2.5rem] opacity-40 group-hover:opacity-100 blur-sm transition-all duration-700"></div>
+<div class="relative bg-surface-container-highest p-10 rounded-[2.5rem] flex flex-col h-full border border-white/10 shadow-2xl">
+<div class="absolute top-0 right-10 -translate-y-1/2 bg-gradient-to-r from-primary to-secondary text-background px-5 py-1.5 rounded-full text-[10px] font-bold font-label uppercase tracking-[0.2em] shadow-lg shadow-primary/20">Most Popular</div>
+<h3 class="text-2xl font-bold font-headline mb-2">Growth</h3>
+<p class="text-on-surface-variant mb-8 opacity-70">For scaling businesses.</p>
+<div class="text-4xl font-bold font-headline mb-10">$5,999 <span class="text-base font-normal text-on-surface-variant opacity-50">/project</span></div>
+<ul class="space-y-5 mb-12 flex-grow">
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Up to 15-Page Site</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Interactive UI Elements</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> CMS Integration</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> Performance Optimization</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-primary text-xl">check_circle</span> 1-Month Support</li>
+</ul>
+<button class="magnetic-btn w-full py-4 bg-primary text-on-primary shadow-xl shadow-primary/20 rounded-full font-headline font-bold transition-all">Launch Growth</button>
+</div>
+</div>
+<!-- Enterprise -->
+<div class="tilt-card bg-surface-container-high/40 p-10 rounded-[2.5rem] border border-white/5 backdrop-blur-md flex flex-col reveal" style="transition-delay: 300ms;">
+<h3 class="text-2xl font-bold font-headline mb-2">Enterprise</h3>
+<p class="text-on-surface-variant mb-8 opacity-60">Custom heavy-duty tech.</p>
+<div class="text-4xl font-bold font-headline mb-10">Custom <span class="text-base font-normal text-on-surface-variant opacity-50">/quote</span></div>
+<ul class="space-y-5 mb-12 flex-grow">
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-xl">check_circle</span> Unlimited Pages</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-xl">check_circle</span> Web3 / Blockchain Integration</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-xl">check_circle</span> Dedicated Team Lead</li>
+<li class="flex items-center gap-3 text-sm"><span class="material-symbols-outlined text-secondary text-xl">check_circle</span> Full DevOps Pipeline</li>
+</ul>
+<button class="w-full py-4 border border-outline-variant/30 hover:border-secondary/50 hover:bg-secondary/5 transition-all duration-500 rounded-full font-headline font-bold">Contact For Enterprise</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-40 px-8 relative overflow-hidden">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+<div class="max-w-4xl mx-auto text-center relative z-10 reveal">
+<h2 class="text-5xl md:text-7xl font-bold font-headline mb-10 leading-[1.1]">Ready to build the <br/><span class="text-gradient-primary">future?</span></h2>
+<p class="text-xl text-on-surface-variant mb-12 max-w-2xl mx-auto opacity-70">Join the ranks of modern brands who have upgraded their digital infrastructure with Norden.</p>
+<button class="magnetic-btn px-16 py-8 bg-secondary text-on-secondary font-headline font-bold text-xl rounded-full transition-all duration-500 hover:tracking-widest">
+                Get Started Now
+            </button>
+</div>
+<!-- Background Decorative Element -->
+<div class="absolute bottom-[-100px] right-[-50px] w-[500px] h-[500px] bg-primary/10 blur-[180px] rounded-full float-bg"></div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-950 w-full py-16 px-8 border-t border-white/5 relative z-20">
+<div class="flex flex-col md:flex-row justify-between items-center gap-10 max-w-screen-2xl mx-auto">
+<div class="flex flex-col items-center md:items-start gap-4">
+<div class="flex items-center gap-2">
+<img alt="Norden Logo" class="h-6 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhZwxVT1lK9mI5W_UD130Z3g3jPYe3LGrFM50fyGCRZtHm55H7ANsZFHT9o0dFYo3x5tKHDmYR5HMnyhEdy_HZu2nYXhu21bQ01ek2cS3807z6oLU3dx-pNAUYF3__7wgjpZlSsGJKh60V24TYkc7K7SCX3ya6F77dttXG5tq40uZODtUN3Z9vYg7dD3XKZNEHvmz8SBhHHE8jMYVKhcVHWY8GnCk7TUlY5OJtB-KMjio78MLdkAndjoGgt-byeG9xdiuG7UHWRT0"/>
+<span class="text-xl font-bold text-white font-['Space_Grotesk']">Norden</span>
+</div>
+<span class="font-['Manrope'] text-sm text-slate-500">© 2024 Norden Architectural Digital. Built for speed.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-10">
+<a class="font-['Manrope'] text-sm text-slate-500 hover:text-cyan-300 transition-all hover:-translate-y-1" href="#">Contact</a>
+<a class="font-['Manrope'] text-sm text-slate-500 hover:text-cyan-300 transition-all hover:-translate-y-1" href="#">Twitter</a>
+<a class="font-['Manrope'] text-sm text-slate-500 hover:text-cyan-300 transition-all hover:-translate-y-1" href="#">Github</a>
+<a class="font-['Manrope'] text-sm text-slate-500 hover:text-cyan-300 transition-all hover:-translate-y-1" href="#">Discord</a>
+</div>
+</div>
+</footer>
+<script>
+    // Intersection Observer for Reveal Animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Simple Magnetic Effect (CSS handles most, this improves feel)
+    const buttons = document.querySelectorAll('.magnetic-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = `translate(0px, 0px)`;
+        });
+    });
+
+    // Handle Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('py-4', 'bg-surface/80');
+            header.classList.remove('py-6', 'bg-transparent');
+        } else {
+            header.classList.remove('py-4', 'bg-surface/80');
+            header.classList.add('py-6', 'bg-transparent');
+        }
+    });
+</script>
+<style>
+    @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+</style>
+</body></html>

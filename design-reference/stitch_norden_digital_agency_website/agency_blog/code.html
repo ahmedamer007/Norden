@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NORDEN | Insights on Performance, SEO &amp; Design</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-tertiary-container": "#510074",
+                "tertiary-dim": "#7f07b3",
+                "on-secondary-container": "#342ebd",
+                "tertiary-fixed": "#dd94ff",
+                "secondary-container": "#cfcdff",
+                "on-surface-variant": "#5a5b60",
+                "inverse-primary": "#4b8eff",
+                "secondary-fixed-dim": "#bfbeff",
+                "error-container": "#fb5151",
+                "inverse-surface": "#0c0e12",
+                "on-tertiary": "#feeeff",
+                "inverse-on-surface": "#9c9da1",
+                "on-primary-fixed": "#000000",
+                "on-primary-fixed-variant": "#002a61",
+                "tertiary-fixed-dim": "#d57fff",
+                "error": "#b31b25",
+                "surface-container-high": "#e1e2e8",
+                "on-background": "#2d2f33",
+                "surface-container-low": "#f0f0f6",
+                "surface-variant": "#dbdde3",
+                "primary-container": "#6c9fff",
+                "primary-dim": "#004ca4",
+                "secondary-fixed": "#cfcdff",
+                "on-secondary-fixed": "#1d0aac",
+                "surface-bright": "#f6f6fb",
+                "surface": "#f6f6fb",
+                "on-primary-container": "#00214f",
+                "outline-variant": "#acadb1",
+                "primary-fixed-dim": "#5191ff",
+                "background": "#f6f6fb",
+                "on-tertiary-fixed-variant": "#5e0087",
+                "surface-container-lowest": "#ffffff",
+                "primary": "#0058bb",
+                "on-error": "#ffefee",
+                "on-secondary": "#f4f1ff",
+                "outline": "#75777b",
+                "on-secondary-fixed-variant": "#3e3ac6",
+                "tertiary": "#8d22c0",
+                "surface-dim": "#d2d4db",
+                "secondary-dim": "#3d38c5",
+                "tertiary-container": "#dd94ff",
+                "secondary": "#4a47d2",
+                "error-dim": "#9f0519",
+                "surface-container-highest": "#dbdde3",
+                "on-error-container": "#570008",
+                "primary-fixed": "#6c9fff",
+                "on-tertiary-fixed": "#2b0041",
+                "surface-container": "#e7e8ee",
+                "surface-tint": "#0058bb",
+                "on-surface": "#2d2f33",
+                "on-primary": "#f0f2ff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Space Grotesk"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-slate-900 dark:text-white font-headline">NORDEN</div>
+<div class="hidden md:flex items-center space-x-8 font-['Space_Grotesk'] tracking-tight">
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all duration-300" href="#">Services</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all duration-300" href="#">Portfolio</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all duration-300" href="#">Process</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 transition-all duration-300" href="#">About</a>
+</div>
+<div class="flex items-center space-x-6">
+<span class="text-slate-600 dark:text-slate-400 text-sm font-medium cursor-pointer hover:opacity-80 transition-all">EN/AR</span>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-semibold scale-95 active:scale-90 transition-all duration-300">
+                    Get Your Website
+                </button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-20 max-w-7xl mx-auto px-8">
+<!-- Hero Title -->
+<header class="mb-16">
+<p class="text-primary font-bold tracking-widest text-xs uppercase mb-4">Insights &amp; Updates</p>
+<h1 class="text-5xl md:text-7xl font-headline font-bold tracking-tighter text-on-surface leading-[0.9]">
+                The Digital <br/><span class="text-primary">Architecture.</span>
+</h1>
+</header>
+<!-- Featured Post -->
+<section class="mb-24">
+<div class="group relative overflow-hidden rounded-xl bg-surface-container-lowest shadow-sm hover:shadow-md transition-all duration-500 flex flex-col md:flex-row">
+<div class="w-full md:w-3/5 h-[400px] md:h-[500px] overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Futuristic glass skyscraper architectural detail with sharp geometric reflections and a clean blue sky background representing precision and modern design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOwORsCJyUjr1pleT73St2pytz_YLB0ldoa12Pd-4eFxHW9Ugn7MKOhSrxPv9QrF3zlSGWheixUkstyzeQWzSo30L7XJjQIjTlCFCtJfcwBXtOeRlgLRXYF0p_OlcXKZ0xJpXNFL5Jdformv7kE7_s1_xMgbtnOD4Y3Y2n7DPl84iUTcw4uBBHPN-ddhLdscDOdvDyk6I_obpJdAfPiq49AVG5QHlDM0xwzJ-nH9gwhJfC6WHCesaKNFoZ-jvGR4-zdVB5a4s9Mqc"/>
+</div>
+<div class="w-full md:w-2/5 p-10 flex flex-col justify-center bg-surface-container-lowest">
+<div class="flex gap-4 mb-6">
+<span class="px-3 py-1 bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-wider rounded-full">Design Trends</span>
+<span class="text-outline text-xs">May 12, 2024</span>
+</div>
+<h2 class="text-3xl font-headline font-bold mb-6 leading-tight hover:text-primary transition-colors cursor-pointer">
+                        The Rise of Ethereal Interfaces: Beyond Minimalist Design
+                    </h2>
+<p class="text-on-surface-variant mb-8 leading-relaxed">
+                        Explore how shifting depths, layered translucency, and intentional asymmetry are redefining the modern web development landscape.
+                    </p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<div>
+<p class="text-sm font-bold">Erik Norden</p>
+<p class="text-xs text-outline">Lead Architect</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+<!-- Articles List -->
+<div class="lg:col-span-8 space-y-16">
+<!-- Article 1 -->
+<article class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start group">
+<div class="md:col-span-2 overflow-hidden rounded-xl h-48 md:h-64">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Abstract visualization of data flowing upwards with glowing blue lines and dots on a dark background representing high speed SEO performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbEn_-WrerwNfp5FxQMCWZ2J8BSdk0o_iMmHTl7g4MQ9-EqRBPCurHT8sLn0DnKyaYYwNvepswAoBwCh0KEEoC0xAwTJnNE-uWrN5c6xlaV9ZFxQTBatmk8XAzzJrHxjVdtKmqmEwyP-DGp4nEgjvlP1iqYqhGer-FHW1Z7Zv00rMP1Kx2oFaVFazwq-REQb1nG3RhE1XeEFsEGkAYbm1tK5nTxKjmU6XUGmoTt61cyWNUPte1eVpXP4fJyQ2tS2RcRLi_-6AHaIQ"/>
+</div>
+<div class="md:col-span-3">
+<span class="text-primary font-bold text-[10px] uppercase tracking-widest mb-2 block">SEO Strategy</span>
+<h3 class="text-2xl font-headline font-bold mb-4 group-hover:text-primary transition-colors cursor-pointer">
+                            Core Web Vitals: The 2024 Blueprint for Search Dominance
+                        </h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                            Understanding the surgical precision required to optimize Largest Contentful Paint and Cumulative Layout Shift in modern frameworks.
+                        </p>
+<a class="inline-flex items-center text-primary font-bold text-sm group/link" href="#">
+                            Read Article 
+                            <span class="material-symbols-outlined ml-2 transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article 2 -->
+<article class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start group">
+<div class="md:col-span-2 overflow-hidden rounded-xl h-48 md:h-64">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Sleek silver mechanical components of a high-end watch movement resting on a minimalist surface symbolizing technical precision and performance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8om_2PyAFzNib0w6gz0D69xQpWdosnbFTdEV5mrLmuUKD1av_jK4qZRPSJEBXd-8AcWpwmbVzAtB1s2CuDG8EzwHdynwNelj79kgn4x_OWzVYZ9N-06u_S_YSdKnMQktkdet3EbGuWeK8o6oh1d6MABOUEe_QgUwHKgSEfUoX7rVt1e9I9qC2X9UXXMufHkMqIr5lKL-RuLyU2BzYvW5f6WQB4mjdxi2KSuyk7SQiSHk1ONNphj-wINfzMm1VA8n-uyGvSmleC4Y"/>
+</div>
+<div class="md:col-span-3">
+<span class="text-primary font-bold text-[10px] uppercase tracking-widest mb-2 block">Web Performance</span>
+<h3 class="text-2xl font-headline font-bold mb-4 group-hover:text-primary transition-colors cursor-pointer">
+                            Zero-Bundle Frameworks: The End of Heavy Client-Side JS?
+                        </h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                            A deep dive into server-first architectures and why Norden is pivoting toward lighter, faster digital environments.
+                        </p>
+<a class="inline-flex items-center text-primary font-bold text-sm group/link" href="#">
+                            Read Article 
+                            <span class="material-symbols-outlined ml-2 transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="grid grid-cols-1 md:grid-cols-5 gap-8 items-start group">
+<div class="md:col-span-2 overflow-hidden rounded-xl h-48 md:h-64">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="Soft ethereal light filtering through glass prisms creating rainbow refractions on a white surface representing innovative design trends." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDV9bSLz1S5CrggCKuf03HRwr8-gzsCP1cY0G_SLGxkxwRjKdH0CFzIL3Gk8KD-9cQ6ic-87NT1EHc_Aiqy01NcK4aDv9ONbjy7LjADaRSPA9vlQqurJaRMWGKYRSWUzjFRAO-W-hfQEzdR6YROBomSqhVms4GPv0r2ZxFo4BJzfQ408zf6L7RVfaNIDvo2A_hCJQX1DTnZaVmzgQA7TSBopJkdTbCCNpY5lBLUlB3_wGYE5kPuKPvswQb7GhuGtoJQ_H8kqcrxWvI"/>
+</div>
+<div class="md:col-span-3">
+<span class="text-primary font-bold text-[10px] uppercase tracking-widest mb-2 block">Design Trends</span>
+<h3 class="text-2xl font-headline font-bold mb-4 group-hover:text-primary transition-colors cursor-pointer">
+                            Asymmetric Layouts and the Psychology of Visual Tension
+                        </h3>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">
+                            How breaking the grid can lead to higher user engagement and a more memorable brand narrative.
+                        </p>
+<a class="inline-flex items-center text-primary font-bold text-sm group/link" href="#">
+                            Read Article 
+                            <span class="material-symbols-outlined ml-2 transition-transform group-hover/link:translate-x-1">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+<!-- Sidebar -->
+<aside class="lg:col-span-4 space-y-12">
+<!-- Search Box -->
+<div class="bg-surface-container-low p-8 rounded-xl">
+<h4 class="font-headline font-bold mb-4">Search</h4>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-xl py-3 px-12 focus:ring-2 focus:ring-primary/20 text-sm" placeholder="Topics, articles, keywords..." type="text"/>
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
+</div>
+</div>
+<!-- Categories -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border-outline-variant/10 border">
+<h4 class="font-headline font-bold mb-6 border-b border-outline-variant/10 pb-4">Categories</h4>
+<ul class="space-y-4">
+<li>
+<a class="flex justify-between items-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="text-sm font-medium">Web Performance</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-[10px] font-bold">12</span>
+</a>
+</li>
+<li>
+<a class="flex justify-between items-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="text-sm font-medium">SEO &amp; Growth</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-[10px] font-bold">08</span>
+</a>
+</li>
+<li>
+<a class="flex justify-between items-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="text-sm font-medium">Design Systems</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-[10px] font-bold">15</span>
+</a>
+</li>
+<li>
+<a class="flex justify-between items-center text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="text-sm font-medium">Agency News</span>
+<span class="bg-surface-container-high px-2 py-0.5 rounded text-[10px] font-bold">04</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Newsletter Bento -->
+<div class="bg-primary p-8 rounded-xl text-on-primary">
+<span class="material-symbols-outlined mb-4 text-3xl" style="font-variation-settings: 'FILL' 1;">alternate_email</span>
+<h4 class="font-headline font-bold text-2xl mb-2">Architect's Digest</h4>
+<p class="text-on-primary/80 text-sm mb-6">Bi-weekly insights on high-precision digital building delivered to your inbox.</p>
+<button class="w-full bg-on-primary text-primary py-3 rounded-xl font-bold hover:bg-primary-container transition-colors">
+                        Subscribe Now
+                    </button>
+</div>
+</aside>
+</div>
+<!-- Pagination -->
+<nav class="mt-24 flex items-center justify-center gap-4">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-outline hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-primary text-on-primary font-bold">1</button>
+<button class="w-12 h-12 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-all font-bold">2</button>
+<button class="w-12 h-12 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-all font-bold">3</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-outline hover:border-primary hover:text-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-20 pb-10 bg-slate-50 dark:bg-slate-950 tonal-shift">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-xl font-black text-slate-900 dark:text-white font-headline mb-6">NORDEN</div>
+<p class="text-slate-500 font-body text-sm leading-relaxed">
+                    Ethereal digital architecture for modern industry leaders. Precision-crafted experiences.
+                </p>
+</div>
+<div class="col-span-1">
+<h5 class="text-slate-900 dark:text-white font-bold mb-6 text-sm uppercase tracking-widest">Connect</h5>
+<ul class="space-y-4 font-body text-sm">
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Twitter</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">LinkedIn</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Instagram</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h5 class="text-slate-900 dark:text-white font-bold mb-6 text-sm uppercase tracking-widest">Company</h5>
+<ul class="space-y-4 font-body text-sm">
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Careers</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div class="col-span-1">
+<h5 class="text-slate-900 dark:text-white font-bold mb-6 text-sm uppercase tracking-widest">Office</h5>
+<p class="text-slate-500 font-body text-sm leading-relaxed">
+                    124 Innovation Way<br/>
+                    Digital District, TX 75001<br/>
+                    contact@norden.digital
+                </p>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-8 mt-20 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-500 font-body text-sm">© 2024 Norden Digital. Ethereal Precision.</p>
+<div class="flex gap-8">
+<a class="text-slate-500 text-sm hover:text-blue-600 transition-colors" href="#">Contact Us</a>
+</div>
+</div>
+</footer>
+</body></html>

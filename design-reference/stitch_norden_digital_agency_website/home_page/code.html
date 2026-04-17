@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NORDEN | Ethereal Precision Web Development</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#510074",
+                    "tertiary-dim": "#7f07b3",
+                    "on-secondary-container": "#342ebd",
+                    "tertiary-fixed": "#dd94ff",
+                    "secondary-container": "#cfcdff",
+                    "on-surface-variant": "#5a5b60",
+                    "inverse-primary": "#4b8eff",
+                    "secondary-fixed-dim": "#bfbeff",
+                    "error-container": "#fb5151",
+                    "inverse-surface": "#0c0e12",
+                    "on-tertiary": "#feeeff",
+                    "inverse-on-surface": "#9c9da1",
+                    "on-primary-fixed": "#000000",
+                    "on-primary-fixed-variant": "#002a61",
+                    "tertiary-fixed-dim": "#d57fff",
+                    "error": "#b31b25",
+                    "surface-container-high": "#e1e2e8",
+                    "on-background": "#2d2f33",
+                    "surface-container-low": "#f0f0f6",
+                    "surface-variant": "#dbdde3",
+                    "primary-container": "#6c9fff",
+                    "primary-dim": "#004ca4",
+                    "secondary-fixed": "#cfcdff",
+                    "on-secondary-fixed": "#1d0aac",
+                    "surface-bright": "#f6f6fb",
+                    "surface": "#f6f6fb",
+                    "on-primary-container": "#00214f",
+                    "outline-variant": "#acadb1",
+                    "primary-fixed-dim": "#5191ff",
+                    "background": "#f6f6fb",
+                    "on-tertiary-fixed-variant": "#5e0087",
+                    "surface-container-lowest": "#ffffff",
+                    "primary": "#0058bb",
+                    "on-error": "#ffefee",
+                    "on-secondary": "#f4f1ff",
+                    "outline": "#75777b",
+                    "on-secondary-fixed-variant": "#3e3ac6",
+                    "tertiary": "#8d22c0",
+                    "surface-dim": "#d2d4db",
+                    "secondary-dim": "#3d38c5",
+                    "tertiary-container": "#dd94ff",
+                    "secondary": "#4a47d2",
+                    "error-dim": "#9f0519",
+                    "surface-container-highest": "#dbdde3",
+                    "on-error-container": "#570008",
+                    "primary-fixed": "#6c9fff",
+                    "on-tertiary-fixed": "#2b0041",
+                    "surface-container": "#e7e8ee",
+                    "surface-tint": "#0058bb",
+                    "on-surface": "#2d2f33",
+                    "on-primary": "#f0f2ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #0058bb 0%, #6c9fff 100%);
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(0, 88, 187, 0.2);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold tracking-tighter text-slate-900 dark:text-white font-headline">NORDEN</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-blue-600 dark:text-blue-400 font-semibold border-b-2 border-blue-600 font-headline tracking-tight" href="#">Services</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:opacity-80 transition-all duration-300 font-headline tracking-tight" href="#">Portfolio</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:opacity-80 transition-all duration-300 font-headline tracking-tight" href="#">Process</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-blue-500 hover:opacity-80 transition-all duration-300 font-headline tracking-tight" href="#">About</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="hidden md:block text-slate-600 text-sm font-medium hover:opacity-80 transition-all">EN/AR</button>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-semibold scale-95 active:scale-90 transition-all duration-300">Get Your Website</button>
+</div>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-surface">
+<!-- Asymmetric Background Accent -->
+<div class="absolute -top-20 -right-20 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-surface-container-low to-transparent opacity-50"></div>
+<div class="container mx-auto px-8 max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10">
+<div class="lg:col-span-8 flex flex-col justify-center">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary-container text-on-secondary-fixed-variant rounded-full text-xs font-bold tracking-widest uppercase mb-6 w-fit">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+                        Next-Gen Digital Craft
+                    </div>
+<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter text-on-surface mb-8 leading-[0.9] text-glow">
+                        Modern. Fast. <br/>
+<span class="text-primary">Profitable.</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-2xl font-light mb-10 leading-relaxed">
+                        A specialized team of 6 visionary developers architecting high-performance digital environments that prioritize technical authority and surgical precision.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="hero-gradient text-on-primary px-8 py-4 rounded-xl text-lg font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                            Get Your Website
+                        </button>
+<button class="bg-surface-container-highest text-primary px-8 py-4 rounded-xl text-lg font-bold hover:bg-surface-container-high transition-all">
+                            View Portfolio
+                        </button>
+</div>
+</div>
+<div class="lg:col-span-4 hidden lg:flex items-center justify-center">
+<div class="relative w-full aspect-square">
+<div class="absolute inset-0 bg-secondary/10 rounded-full animate-pulse"></div>
+<img alt="abstract 3d digital structure" class="relative z-10 w-full h-full object-contain" data-alt="high-tech abstract 3d geometric structure floating in white space with electric blue glowing accents and glass textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAhk_QI5g9032nZ3dakkA88xWfGRimVhfBWHuNs2WRFRFca7a0iis0tacMvtsUETgGNqcdb-_smt-75jdNPRykhc7kukIUorLiBbNoXfaG1fHGTzBSYSgnms8F_II52Wrv61JtwTfTGaeHCLK7OXycj17aTDWb46fh9kByh97-2qqSN7xalPJGduLtR9RbHTHsMOCUnJg1aex8yEeYhLStJfAvGN2cq2V-NqWE8L2QJui09DQwIK-wGzKJZzDnwocihSG47zmlGZ8"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Overview (Bento Grid) -->
+<section class="py-24 bg-surface-container-low" id="services">
+<div class="container mx-auto px-8 max-w-7xl">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+<div>
+<h2 class="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface">Core Expertise</h2>
+<p class="text-on-surface-variant mt-4 text-lg">Beyond code. We build digital competitive advantages.</p>
+</div>
+<a class="text-primary font-bold inline-flex items-center gap-2 hover:gap-4 transition-all" href="#">
+                        All Services <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Service 1 -->
+<div class="glass-card p-10 rounded-full group hover:bg-primary transition-all duration-500 overflow-hidden relative">
+<div class="mb-8 w-16 h-16 bg-primary-container rounded-xl flex items-center justify-center text-primary group-hover:bg-white/20 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">code</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 group-hover:text-white transition-colors">Web Development</h3>
+<p class="text-on-surface-variant group-hover:text-white/80 transition-colors">Architecture that scales. We build React-based ecosystems that are optimized for speed and SEO from the first line of code.</p>
+<div class="absolute -bottom-4 -right-4 text-8xl opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">code</span>
+</div>
+</div>
+<!-- Service 2 -->
+<div class="glass-card p-10 rounded-full group hover:bg-secondary transition-all duration-500 overflow-hidden relative">
+<div class="mb-8 w-16 h-16 bg-secondary-container rounded-xl flex items-center justify-center text-secondary group-hover:bg-white/20 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">query_stats</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 group-hover:text-white transition-colors">SEO &amp; Growth</h3>
+<p class="text-on-surface-variant group-hover:text-white/80 transition-colors">Data-driven visibility. We don't just find traffic; we attract your ideal customer profile through technical SEO precision.</p>
+<div class="absolute -bottom-4 -right-4 text-8xl opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">query_stats</span>
+</div>
+</div>
+<!-- Service 3 -->
+<div class="glass-card p-10 rounded-full group hover:bg-tertiary transition-all duration-500 overflow-hidden relative">
+<div class="mb-8 w-16 h-16 bg-tertiary-container rounded-xl flex items-center justify-center text-tertiary group-hover:bg-white/20 group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">token</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-4 group-hover:text-white transition-colors">UI/UX Design</h3>
+<p class="text-on-surface-variant group-hover:text-white/80 transition-colors">The Ethereal Precision. Editorial layouts that convert through intentional white space and psychological flow.</p>
+<div class="absolute -bottom-4 -right-4 text-8xl opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-[120px]">token</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Norden -->
+<section class="py-32 overflow-hidden">
+<div class="container mx-auto px-8 max-w-7xl">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="aspect-[4/5] bg-surface-container-high rounded-full overflow-hidden relative shadow-2xl">
+<img alt="Norden Dev Team" class="w-full h-full object-cover" data-alt="professional modern office environment with developers working on high-end workstations in a bright airy studio with plants and glass walls" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhrng9Fq4PzvdIeOTiXonwoBGWebXLfUSbsxXk_nixri69-J3Gkhs_tnG0Ri6IkAur6EzC77GIgMCXet8lg23DGnnMYC5hkyY_CazlovPq42Dm8A5aMaIsluq_1A36TEzInTPxRef36maUQ9GX3Xfky2tmlj3p98zNXLNnUyr6c0fu5CoNFPe-pWHCYzl7EJ8TPIHVyE4Y9CJOfgBgkWHrjQ5tYia_7LDDrHLVK1jBVbbFzI1FNkkKoKusGyor82NdvnTQCrVtrH0"/>
+<div class="absolute inset-0 bg-primary/20 mix-blend-overlay"></div>
+</div>
+<!-- Floating Stat Card -->
+<div class="absolute -bottom-10 -right-10 glass-card p-8 rounded-xl shadow-2xl max-w-xs">
+<div class="text-primary text-5xl font-black mb-2">99/100</div>
+<p class="font-bold text-on-surface">Average Lighthouse Speed Score</p>
+<p class="text-sm text-on-surface-variant mt-2">Precision engineering for instant load times.</p>
+</div>
+</div>
+<div>
+<h2 class="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface mb-8 leading-tight">
+                            Engineered for <span class="text-secondary">Return on Investment.</span>
+</h2>
+<p class="text-lg text-on-surface-variant mb-12 leading-relaxed">
+                            Most agencies focus on "pretty." We focus on performance metrics that drive your business forward. Every pixel and every line of code is measured against speed, accessibility, and conversion potential.
+                        </p>
+<div class="space-y-8">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">Ultra-Fast Deployment</h4>
+<p class="text-on-surface-variant">Proprietary internal frameworks allow us to launch complex architectures in weeks, not months.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">finance</span>
+</div>
+<div>
+<h4 class="text-xl font-bold mb-2">ROI Centric Strategy</h4>
+<p class="text-on-surface-variant">We align our technical roadmaps with your business goals to ensure maximum profitability.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Preview (Editorial Grid) -->
+<section class="py-24 bg-surface" id="portfolio">
+<div class="container mx-auto px-8 max-w-7xl">
+<div class="text-center max-w-3xl mx-auto mb-20">
+<h2 class="font-headline text-4xl md:text-5xl font-bold tracking-tight text-on-surface mb-6">Selected Works</h2>
+<p class="text-on-surface-variant text-lg">A showcase of ethereal precision across industries.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Project 1 (Large) -->
+<div class="md:col-span-8 group cursor-pointer">
+<div class="relative overflow-hidden rounded-full aspect-[16/10] bg-surface-container-low mb-6">
+<img alt="Luxury E-comm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="minimalist ecommerce website interface for a high-end fashion brand with elegant typography and large editorial photos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgU6QFEY6_z4hmmaghSpMp_TIxBqy-6UHwSs1XF-YsnOR7NxloSx1FC36mxl7v-u7dj0jbqNWts-kv7ss_6OlRt51D0lb1nlt-RrJ5mERCquumY-oxbpaZpD9-bZaMK4R1QMk2MwTXLRWSruU441eMOuUQDKtrx2ed06Z6SdemppowGnxbbRnSHdjCtOr9dgsOxNj6nMqZEqYorNGfIoReAeogc0KeWwXBEzg-iR0kHsdPGC35aMCqOJDfPqEiFrugADvP0HIgT1c"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-10">
+<span class="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-lg text-sm">Fintech &amp; Analytics</span>
+</div>
+</div>
+<h3 class="font-headline text-2xl font-bold group-hover:text-primary transition-colors">Apex Capital Dashboard</h3>
+</div>
+<!-- Project 2 (Small) -->
+<div class="md:col-span-4 group cursor-pointer md:mt-20">
+<div class="relative overflow-hidden rounded-full aspect-[4/5] bg-surface-container-low mb-6">
+<img alt="Health App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="sleek mobile app interface showing real-time health data with vibrant gradients and neon indigo accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGuSfuwWrHMz5wjtKzSUGX8aowQHTISzBazogpEgmc_19qzmXCabQBfqk2ygoVbuDvXaElaAICPJK1MbzUTn2fuZdgCJwGRssundOF7qNNmT-AsE3z2KJIsGCPv2ukQmZqYx8ft3n_VOvi0fDzmnZ17qCSndNRygqXJsnCH8zTSwuBVhDLjhlTEtfcYT-2EMa_iEUzto2wOPEUW_5V4Edu4OWu9k5wHmJaP9vxsaENV2jQpaBNvGw-ZqKKd_MitFn0t6dpxRDlkVI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+<span class="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-lg text-sm">HealthTech</span>
+</div>
+</div>
+<h3 class="font-headline text-2xl font-bold group-hover:text-primary transition-colors">Lumina Health</h3>
+</div>
+<!-- Project 3 (Small) -->
+<div class="md:col-span-5 group cursor-pointer">
+<div class="relative overflow-hidden rounded-full aspect-[1/1] bg-surface-container-low mb-6">
+<img alt="Arch Studio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="high-tech architecture agency website with floating glass elements and bold serif typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnCcZX7abj6QO1j1j1qkdc0AkdcKzbUTWk13rkp2Zzet_UnVxa79p_XcrKyFaIeRqV7I_uy_MYjtvFOXalUWRTJHejkCUiGUvVnoSUi15O_y4N5Whd4wuxLKtFRX2Kr4h1ivmd8Jo8RYJzdsaWtObRuMSK1rKIu0Fyzu30RZuc3dmF3g3PotaFtTkQiEGgnbH2zX4qV8lrdVuYO6bIniHBYri7DeRpJkTxnGj50exO2GGuy1Pi3WJkuYWq8GbG5Wc3TAltowr6Jc4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-8">
+<span class="bg-white/20 backdrop-blur-md text-white px-4 py-2 rounded-lg text-sm">Architecture</span>
+</div>
+</div>
+<h3 class="font-headline text-2xl font-bold group-hover:text-primary transition-colors">Vanguard Studios</h3>
+</div>
+<!-- CTA Project -->
+<div class="md:col-span-7 flex items-center justify-center p-12">
+<div class="text-center">
+<p class="font-headline text-3xl font-light text-on-surface-variant mb-8 italic">"Your project could be our next precision-engineered success."</p>
+<button class="bg-primary text-on-primary px-10 py-5 rounded-full font-bold text-xl hover:shadow-2xl hover:shadow-primary/30 transition-all">Start Your Project</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full pt-20 pb-10 bg-slate-50 dark:bg-slate-950 font-body text-sm">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-8 max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-1">
+<div class="text-xl font-black text-slate-900 dark:text-white font-headline mb-6">NORDEN</div>
+<p class="text-slate-500 leading-relaxed mb-6">Architecting the future of the web with ethereal precision and technical authority.</p>
+<div class="flex gap-4">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-slate-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">language</span>
+</button>
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-slate-600 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-lg">alternate_email</span>
+</button>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-widest text-xs">Navigation</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Services</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Portfolio</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Process</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">About</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-widest text-xs">Legal &amp; Careers</h4>
+<ul class="space-y-4">
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Careers</a></li>
+<li><a class="text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" href="#">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-widest text-xs">Regional</h4>
+<div class="bg-surface-container-low p-4 rounded-xl">
+<p class="text-xs text-slate-400 mb-3">Language preference</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-primary text-white rounded-lg text-xs font-bold">EN</button>
+<button class="px-3 py-1 bg-white text-slate-600 border border-slate-200 rounded-lg text-xs font-bold hover:bg-slate-50">AR</button>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="text-xs font-bold">Global Presence</span>
+</div>
+</div>
+</div>
+<div class="mt-20 border-t border-slate-200/50 pt-8 px-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-slate-400">© 2024 Norden Digital. Ethereal Precision.</p>
+<div class="flex gap-8 text-xs font-bold tracking-widest text-slate-400 uppercase">
+<span>Built for Performance</span>
+<span>Optimized for Growth</span>
+</div>
+</div>
+</footer>
+</body></html>
